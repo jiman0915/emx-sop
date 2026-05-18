@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMX Outgoing SOP</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f1ea;
+    color: #2a2a2a;
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 22px;
+    text-align: center;
+    background: #8b6f47;
+    color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  .lang-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .lang-tabs button {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #8b6f47;
+    background: #fff;
+    color: #8b6f47;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .lang-tabs button.active {
+    background: #8b6f47;
+    color: #fff;
+  }
+  .lang-panel { display: none; }
+  .lang-panel.active { display: block; }
+  .step {
+    background: #fff;
+    border-left: 5px solid #8b6f47;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+  .step-num {
+    display: inline-block;
+    background: #8b6f47;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  .warning {
+    background: #fff4e6;
+    border-left: 5px solid #d97706;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 6px;
+  }
+  .warning strong { color: #d97706; }
+  footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 12px;
+    color: #888;
+  }
+</style>
+</head>
+<body>
+
+<h1>EMX Outgoing Logistics SOP</h1>
+
+<div class="lang-tabs">
+  <button class="active" onclick="showLang('en')">English</button>
+  <button onclick="showLang('bn')">বাংলা</button>
+  <button onclick="showLang('my')">မြန်မာ</button>
+</div>
+
+<div id="en" class="lang-panel active">
+  <div class="step"><span class="step-num">1</span>Scan QR code on the outgoing parts.</div>
+  <div class="step"><span class="step-num">2</span>Check part name and quantity on screen.</div>
+  <div class="step"><span class="step-num">3</span>Confirm customer name matches the label.</div>
+  <div class="step"><span class="step-num">4</span>Press "Confirm Outgoing" button.</div>
+  <div class="step"><span class="step-num">5</span>Wait for green confirmation message.</div>
+  <div class="warning"><strong>⚠ Warning:</strong> Do not press confirm if quantity does not match. Report to supervisor immediately.</div>
+</div>
+
+<div id="bn" class="lang-panel">
+  <div class="step"><span class="step-num">1</span>আউটগোয়িং পার্টসের QR কোড স্ক্যান করুন।</div>
+  <div class="step"><span class="step-num">2</span>স্ক্রিনে পার্টের নাম এবং পরিমাণ পরীক্ষা করুন।</div>
+  <div class="step"><span class="step-num">3</span>গ্রাহকের নাম লেবেলের সাথে মিলছে কিনা নিশ্চিত করুন।</div>
+  <div class="step"><span class="step-num">4</span>"Confirm Outgoing" বোতাম চাপুন।</div>
+  <div class="step"><span class="step-num">5</span>সবুজ নিশ্চিতকরণ বার্তার জন্য অপেক্ষা করুন।</div>
+  <div class="warning"><strong>⚠ সতর্কতা:</strong> পরিমাণ না মিললে নিশ্চিত চাপবেন না। অবিলম্বে সুপারভাইজারকে জানান।</div>
+</div>
+
+<div id="my" class="lang-panel">
+  <div class="step"><span class="step-num">1</span>ထွက်ပစ္စည်းများရှိ QR ကုဒ်ကို စကင်ဖတ်ပါ။</div>
+  <div class="step"><span class="step-num">2</span>မျက်နှာပြင်ပေါ်တွင် ပစ္စည်းအမည်နှင့် အရေအတွက်ကို စစ်ဆေးပါ။</div>
+  <div class="step"><span class="step-num">3</span>ဖောက်သည်အမည်သည် တံဆိပ်နှင့် ကိုက်ညီကြောင်း အတည်ပြုပါ။</div>
+  <div class="step"><span class="step-num">4</span>"Confirm Outgoing" ခလုတ်ကို နှိပ်ပါ။</div>
+  <div class="step"><span class="step-num">5</span>အစိမ်းရောင် အတည်ပြုစာတိုကို စောင့်ပါ။</div>
+  <div class="warning"><strong>⚠ သတိ:</strong> အရေအတွက်မကိုက်ပါက အတည်ပြုခလုတ်ကို မနှိပ်ပါနှင့်။ ကြီးကြပ်သူထံ ချက်ချင်းအသိပေးပါ။</div>
+</div>
+
+<footer>Eastmen Engineering Sdn. Bhd. | EMX System v1.0</footer>
+
+<script>
+function showLang(lang) {
+  document.querySelectorAll('.lang-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.lang-tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById(lang).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
